@@ -1,28 +1,43 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
-  class Car extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
-    static associate(models) {
-      // define association here
-    }
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
+
+const Car = sequelize.define(
+  "Car",
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    type: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    color: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    price: {
+      type: DataTypes.DOUBLE,
+      allowNull: false,
+    },
+    description: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    img: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+  },
+  {
+    tableName: "cars",
+    timestamps: true,
   }
-  Car.init({
-    name: DataTypes.STRING,
-    type: DataTypes.STRING,
-    color: DataTypes.STRING,
-    description: DataTypes.STRING,
-    price: DataTypes.DOUBLE,
-    img: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'Car',
-  });
-  return Car;
-};
+);
+
+export default Car;

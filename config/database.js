@@ -26,4 +26,4 @@ const connectDB = async () => {
 };
 
 export { sequelize };
-export default connectDB;
+export { connectDB };

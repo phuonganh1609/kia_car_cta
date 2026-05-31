@@ -17,9 +17,6 @@ export async function up(queryInterface, Sequelize) {
     phone: {
       type: Sequelize.STRING
     },
-    province_id: {
-      type: Sequelize.INTEGER
-    },
     content: {
       type: Sequelize.STRING
     },

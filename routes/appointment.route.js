@@ -1,8 +1,9 @@
 import express from "express";
-import AppointmentController from "../controller/appointment.controller.js";
+import{createAppointment,getAllAppointments} from "../controller/appointment.controller.js";
 
 const router = express.Router();
 
-router.post("/", AppointmentController.createAppointment);
+router.post("/", createAppointment);
+router.get("/", getAllAppointments);
 
 export default router;

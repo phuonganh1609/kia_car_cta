@@ -1,29 +1,38 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
-  class Appointment extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
-    static associate(models) {
-      // define association here
-      Appointment.belongsTo(models.Province, { foreignKey: 'province_id' });
-    }
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
+
+const Appointment = sequelize.define(
+  "Appointment",
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    firstName: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    lastName: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    phone: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    content: {
+      type: DataTypes.TEXT,
+    },
+    status: {
+      type: DataTypes.STRING,
+      defaultValue: "da_nop",
+    },
+  },
+  {
+    tableName: "appointments",
+    timestamps: true,
   }
-  Appointment.init({
-    province_id: DataTypes.INTEGER,
-    firstName: DataTypes.STRING,
-    lastName: DataTypes.STRING,
-    phone: DataTypes.STRING,
-    content: DataTypes.STRING,
-    status: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'Appointment',
-  });
-  return Appointment;
-};
+);
+
+export default Appointment;

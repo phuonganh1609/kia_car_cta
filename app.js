@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import appointmentRoute from "./routes/appointment.route.js";
+import carRoute from "./routes/car.route.js";
+import { notFound, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
 const corsOptions = {
@@ -30,6 +32,8 @@ app.get("/ping", (req, res) => {
 
 // Routes
 app.use("/api/appointments", appointmentRoute);
+app.use("/api/cars", carRoute);
+
 // Error handling middlewares (must be after all routes)
 app.use(notFound);
 app.use(errorHandler);
